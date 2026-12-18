@@ -1,0 +1,138 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "version": "1.0",
+    "title": "SAP_CPI_PettyCash",
+    "contact": {}
+  },
+  "host": "l650474-iflmap.hcisbp.sa1.hana.ondemand.com",
+  "basePath": "/http/nintex_integration",
+  "schemes": [
+    "https"
+  ],
+  "consumes": [
+    "application/json"
+  ],
+  "produces": [
+    "application/json"
+  ],
+  "paths": {
+    "/pettycash": {
+      "post": {
+        "summary": "Post Petty Cash to SAP CPI",
+        "operationId": "PostPettyCash",
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "required": true,
+            "type": "string",
+            "description": "Bearer <access_token>"
+          },
+          {
+            "name": "Body",
+            "in": "body",
+            "required": true,
+            "description": "",
+            "schema": {
+              "$ref": "#/definitions/PettyCashRequest"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/PettyCashResponse"
+            }
+          }
+        }
+      }
+    }
+  },
+  "definitions": {
+    "PettyCashRequest": {
+      "title": "PettyCashRequest",
+      "type": "object",
+      "properties": {
+        "HEADER": {
+          "$ref": "#/definitions/HEADER"
+        },
+        "ITEM": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/ITEM"
+          }
+        }
+      },
+      "required": [
+        "HEADER",
+        "ITEM"
+      ]
+    },
+    "HEADER": {
+      "title": "HEADER",
+      "type": "object",
+      "properties": {
+        "requestID": { "type": "string" },
+        "reqUser": { "type": "string" },
+        "company": { "type": "string" },
+        "plant": { "type": "string" },
+        "currency": { "type": "string" },
+        "reqDate": { "type": "string" },
+        "postDate": { "type": "string" },
+        "justification": { "type": "string" },
+        "Simultaion": { "type": "string" },
+        "empVendor": { "type": "string" }
+      }
+    },
+    "ITEM": {
+      "title": "ITEM",
+      "type": "object",
+      "properties": {
+        "itemNo": { "type": "integer", "format": "int32" },
+        "pstKey": { "type": "string" },
+        "glAccount": { "type": "string" },
+        "costCenter": { "type": "string" },
+        "empNo": { "type": "string" },
+        "VATtype": { "type": "string" },
+        "amount": { "type": "string" },
+        "text": { "type": "string" },
+        "assignment": { "type": "string" },
+        "quantity": { "type": "integer", "format": "int32" },
+        "unit": { "type": "string" }
+      }
+    },
+    "PettyCashResponse": {
+      "title": "PettyCashResponse",
+      "type": "object",
+      "properties": {
+        "requestID": { "type": "string" },
+        "status": { "type": "string" },
+        "companyCode": { "type": "string" },
+        "documentNo": { "type": "string" },
+        "year": { "type": "string" },
+        "message": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/Message"
+          }
+        }
+      }
+    },
+    "Message": {
+      "title": "Message",
+      "type": "object",
+      "properties": {
+        "message": { "type": "string" }
+      }
+    }
+  },
+  "security": [],
+  "tags": [
+    {
+      "name": "Misc",
+      "description": ""
+    }
+  ]
+}
