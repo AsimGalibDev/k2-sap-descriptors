@@ -5,7 +5,7 @@
     "title": "SAP_CPI_PettyCash",
     "contact": {}
   },
-  "host": "<API_HOST>",
+  "host": "l650474-iflmap.hcisbp.sa1.hana.ondemand.com",
   "basePath": "/http/nintex_integration",
   "schemes": [
     "https"
