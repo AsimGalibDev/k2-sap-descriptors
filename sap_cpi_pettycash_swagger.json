@@ -5,7 +5,7 @@
     "title": "SAP_CPI_PettyCash",
     "contact": {}
   },
-  "host": "l650474-iflmap.hcisbp.sa1.hana.ondemand.com",
+  "host": "<API_HOST>",
   "basePath": "/http/nintex_integration",
   "schemes": [
     "https"
@@ -74,44 +74,104 @@
       "title": "HEADER",
       "type": "object",
       "properties": {
-        "requestID": { "type": "string" },
-        "reqUser": { "type": "string" },
-        "company": { "type": "string" },
-        "plant": { "type": "string" },
-        "currency": { "type": "string" },
-        "reqDate": { "type": "string" },
-        "postDate": { "type": "string" },
-        "justification": { "type": "string" },
-        "Simultaion": { "type": "string" },
-        "empVendor": { "type": "string" }
+        "requestID": {
+          "type": "string"
+        },
+        "reqUser": {
+          "type": "string"
+        },
+        "company": {
+          "type": "string"
+        },
+        "plant": {
+          "type": "string"
+        },
+        "currency": {
+          "type": "string"
+        },
+        "reqDate": {
+          "type": "string"
+        },
+        "postDate": {
+          "type": "string"
+        },
+        "justification": {
+          "type": "string"
+        },
+        "Simultaion": {
+          "type": "string"
+        },
+        "empVendor": {
+          "type": "string"
+        }
       }
     },
     "ITEM": {
       "title": "ITEM",
       "type": "object",
       "properties": {
-        "itemNo": { "type": "integer", "format": "int32" },
-        "pstKey": { "type": "string" },
-        "glAccount": { "type": "string" },
-        "costCenter": { "type": "string" },
-        "empNo": { "type": "string" },
-        "VATtype": { "type": "string" },
-        "amount": { "type": "string" },
-        "text": { "type": "string" },
-        "assignment": { "type": "string" },
-        "quantity": { "type": "integer", "format": "int32" },
-        "unit": { "type": "string" }
+        "itemNo": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "invno": {
+          "type": "string"
+        },
+        "invdate": {
+          "type": "string"
+        },
+        "pstKey": {
+          "type": "string"
+        },
+        "glAccount": {
+          "type": "string"
+        },
+        "costCenter": {
+          "type": "string"
+        },
+        "empNo": {
+          "type": "string"
+        },
+        "VATtype": {
+          "type": "string"
+        },
+        "amount": {
+          "type": "string"
+        },
+        "text": {
+          "type": "string"
+        },
+        "assignment": {
+          "type": "string"
+        },
+        "quantity": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "unit": {
+          "type": "string"
+        }
       }
     },
     "PettyCashResponse": {
       "title": "PettyCashResponse",
       "type": "object",
       "properties": {
-        "requestID": { "type": "string" },
-        "status": { "type": "string" },
-        "companyCode": { "type": "string" },
-        "documentNo": { "type": "string" },
-        "year": { "type": "string" },
+        "requestID": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string"
+        },
+        "companyCode": {
+          "type": "string"
+        },
+        "documentNo": {
+          "type": "string"
+        },
+        "year": {
+          "type": "string"
+        },
         "message": {
           "type": "array",
           "items": {
@@ -124,7 +184,9 @@
       "title": "Message",
       "type": "object",
       "properties": {
-        "message": { "type": "string" }
+        "message": {
+          "type": "string"
+        }
       }
     }
   },
